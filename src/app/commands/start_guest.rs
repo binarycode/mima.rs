@@ -41,7 +41,7 @@ impl App {
             -no-user-config
             -nodefaults
             -daemonize
-            -runas nobody
+            -run-with user=nobody
             -monitor unix:(guest.monitor_socket_path),server,nowait
             -pidfile (guest.pidfile_path)
             -vga std

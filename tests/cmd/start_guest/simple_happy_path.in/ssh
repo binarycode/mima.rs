@@ -4,7 +4,7 @@ readonly SSH="-o BatchMode=yes -o ConnectTimeout=10 -o ForwardAgent=yes -o Stric
 
 if [[ "$*" == "$SSH mkdir --mode 0755 -p /tmp" ]]; then
     exit 0
-elif [[ "$*" == "$SSH qemu-system-x86_64 -name zero -machine q35,accel=kvm -cpu host -m 8192M -smp 2 -no-user-config -nodefaults -daemonize -runas nobody -monitor unix:/tmp/zero.socket,server,nowait -pidfile /tmp/zero.pid -vga std -spice port=5901,disable-ticketing=on -object iothread,id=iothread1 -device virtio-scsi-pci-non-transitional,iothread=iothread1" ]]; then
+elif [[ "$*" == "$SSH qemu-system-x86_64 -name zero -machine q35,accel=kvm -cpu host -m 8192M -smp 2 -no-user-config -nodefaults -daemonize -run-with user=nobody -monitor unix:/tmp/zero.socket,server,nowait -pidfile /tmp/zero.pid -vga std -spice port=5901,disable-ticketing=on -object iothread,id=iothread1 -device virtio-scsi-pci-non-transitional,iothread=iothread1" ]]; then
     exit 0
 elif [[ "$*" == "$SSH chmod 644 /tmp/zero.pid" ]]; then
     exit 0
